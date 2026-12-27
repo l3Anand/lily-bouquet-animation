@@ -1,46 +1,49 @@
-# Lily & Rose Nocturne
+# Lily Bouquet — Nocturne
 
-A self-contained procedural bouquet animation built with Python and Pygame. It uses
-no image or audio assets: lilies, roses, leaves, wrapping, ribbon, particles, a
-butterfly, bloom timing, and camera movements are drawn at runtime.
+A self-contained portrait animation of a lush lily-and-rose bouquet, drawn from
+scratch with Python and Pygame. The black-background scene is shaded as colored
+character cells: a particle stream assembles the bouquet, lilies unfurl, the view
+rotates and cuts to flower close-ups, and a blue morpho drifts through the scene.
+All flowers, leaves, paper, ribbon, light, and particles are procedural; there
+are no image or audio assets.
 
 ## Setup
 
-```powers
+```powershell
 python -m pip install -r requirements.txt
 python main.py
 ```
 
-Python 3.10 or newer is recommended.
+Python 3.10 or newer is recommended. The animation begins with a four-second
+particle reveal, followed by an eleven-second looping camera and bloom sequence.
 
 ## Controls
 
 | Key | Action |
 | --- | --- |
 | Space | Pause/resume |
-| R | Restart the loop |
+| R | Restart the reveal |
 | S | Save `bouquet_frame.png` |
 | F | Toggle fullscreen |
 | Q / Esc | Quit |
 
 ## Options
 
-```powers
+```powershell
 python main.py --width 1280 --height 720 --fps 60
 python main.py --fullscreen
 ```
 
-For a short automated render check:
+For a bounded render check or a preview starting at a particular moment:
 
-```powers
-python main.py --frames 120
+```powershell
+python main.py --frames 120 --export frames
+python main.py --start-at 7
 ```
 
-Export PNG frames for video editing:
+Export PNG frames for video editing. Stop with `Q` or `Esc`; combine `--export`
+with `--frames` to write a fixed count and exit automatically.
 
-```powers
+```powershell
 python main.py --export frames --width 1280 --height 720
 ```
-
-Press `Q` or `Esc` to stop exporting. The `--frames` option can be combined with
-`--export` to create a fixed number of frames.
